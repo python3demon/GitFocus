@@ -52,7 +52,9 @@ def main():
         manager.set_task(args_user.task)
     elif args_user.command == "get":
         if manager.get_tasks():
-            print(manager.get_tasks()[-1])
+            tasks = manager.get_tasks()
+            for i, task in enumerate(tasks):
+                print(i + 1, " — ", task)
         else:
             print("У вас нет ни одной задачи!")
     elif args_user.command == "close" or args_user.command == "remove":
